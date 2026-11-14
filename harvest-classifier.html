@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Harvest Classifier is an open-source shadow classifier for coding-agent final messages. It recommends which messages need a human and never acts on its own output.">
+    <title>Harvest Classifier - Shadow Triage for Agent Final Messages | AgentLab</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">Agent<span>Lab</span></a>
+            <ul class="nav-links">
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="news.html">News</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Home</a> / <a href="projects.html">Projects</a> / Harvest Classifier
+        </div>
+    </div>
+
+    <!-- Project Hero -->
+    <section class="project-hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Harvest Classifier</h1>
+                    <p>A person coordinating several coding agents spends a turn reading each agent's final message. Most of those messages need nothing; a few need something specific. Harvest Classifier is a shadow classifier for that job: it reads the status files agent sessions write, decides what it <em>would</em> recommend, and writes one row to a local log. It recommends, never acts. A person reads the rows and labels them before anything is wired to its output.</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">Next Actions</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">311</span>
+                            <span class="stat-label">Tests</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">0</span>
+                            <span class="stat-label">Required Deps</span>
+                        </div>
+                    </div>
+                    <div class="cta-buttons">
+                        <a href="https://github.com/vishalsachdev/harvest-classifier" class="btn btn-primary">View on GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it decides -->
+    <section class="journey-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Decides</h2>
+                <p class="section-subtitle">Each stage can stop the next one. The output is a log row, never an action.</p>
+            </div>
+
+            <div class="journey-steps">
+                <div class="step-detail">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Allow-list and trust rule</h3>
+                        <p>Only sessions that are opted in are read. The allow-list ships empty, so a fresh install classifies nothing. A deny entry outranks an allow entry, and stale or malformed status files are refused.</p>
+                        <ul class="outputs-list">
+                            <li>Deny outranks allow, case-insensitive on both lists</li>
+                            <li>A session under a denied directory is refused whatever it calls itself</li>
+                            <li>Input contract documented in docs/STATUS-FILE.md</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-detail">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Pre-send guard</h3>
+                        <p>Before any request is built, the message is scanned for content that should not leave the machine. A hit blocks the send, not only the log, and only the category is recorded.</p>
+                        <ul class="outputs-list">
+                            <li>Email addresses and token-like strings</li>
+                            <li>A configurable institutional identifier pattern</li>
+                            <li>A name near a grade or score; configurable private path prefixes</li>
+                            <li>Messages over 20,000 characters refused before any call</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-detail">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Deterministic checks</h3>
+                        <p>If code can settle it, code settles it before a model is asked anything. Some messages are settled here with no model call at all.</p>
+                        <ul class="outputs-list">
+                            <li>Commit hashes, passing and failing test lines</li>
+                            <li>Questions, owner decisions, deferred work</li>
+                            <li>Only the session's own blocked record settles an unblock</li>
+                            <li>Embedded instructions flagged as data, never followed</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-detail">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Model questions, then code policy</h3>
+                        <p>The remainder goes to a typed judgement model as a frozen set of six yes/no questions and one choice. Plain code turns the answers into one of five recommendations: harvest, bounce for evidence, unblock, escalate to owner, or ignore.</p>
+                        <ul class="outputs-list">
+                            <li>Question set frozen and guarded by a digest test</li>
+                            <li>Confidence is recorded, never used to grant authority</li>
+                            <li>A completion claim without evidence is never harvested</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Architecture -->
+    <section class="tech-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Technical Architecture</h2>
+                <p class="section-subtitle">Small, readable, and tested where it matters</p>
+            </div>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <span class="tech-icon">&#128295;</span>
+                    <h3>Core</h3>
+                    <ul class="tech-list">
+                        <li>Python 3.11+, standard library only</li>
+                        <li>Configuration in TOML</li>
+                        <li>Model id pinned in configuration</li>
+                        <li>MIT licensed, version 0.1.0 (alpha)</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <span class="tech-icon">&#128187;</span>
+                    <h3>Command Line</h3>
+                    <ul class="tech-list">
+                        <li>shadow-harvest: classify fresh status files</li>
+                        <li>shadow-label: record what you actually did</li>
+                        <li>shadow-report: agreement, confusion table, cost</li>
+                        <li>questions: print exactly what is sent</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <span class="tech-icon">&#129302;</span>
+                    <h3>Model Stage</h3>
+                    <ul class="tech-list">
+                        <li>Typed judgement service over HTTP</li>
+                        <li>No fallback to another model or endpoint</li>
+                        <li>A response from a different model id is refused</li>
+                        <li>Offline dry-run mode with no network call</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <span class="tech-icon">&#128274;</span>
+                    <h3>Safety, Enforced by Tests</h3>
+                    <ul class="tech-list">
+                        <li>Source is parsed and rejected if code can drive a session</li>
+                        <li>Message text never reaches the log</li>
+                        <li>Injection attempts recorded, never harvested</li>
+                        <li>Spy transport proves the guard blocks the send</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What has been measured -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Has Been Measured, and What Has Not</h2>
+                <p class="section-subtitle">The plumbing is verified. The judgement is not yet.</p>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Shadow Mode by Design</h3>
+                    <p>There is no execute flag and no plan to add one. The classifier writes a recommendation to a local log, and a person decides whether it was right. Labelling rows is how agreement gets measured.</p>
+                </div>
+                <div class="content-card">
+                    <h3>Synthetic Examples Only</h3>
+                    <p>The repository ships 44 hand-written final messages covering all five recommendations and several adversarial cases. Its own results document calls them a smoke test, not a benchmark, because they were written by the author of the checks.</p>
+                </div>
+                <div class="content-card">
+                    <h3>No Agreement Number Yet</h3>
+                    <p>The project reports no agreement figure, no confusion table and no calibrated threshold on real traffic. Every policy threshold is marked provisional. The report command computes all three once rows are labelled.</p>
+                </div>
+            </div>
+            <p style="margin-top: 2rem; text-align: center;">Harvest Classifier grew out of an unpublished local research project on keeping agent judgement behind deterministic code. That project is not public.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <a href="projects.html">Projects</a>
+                    <a href="team.html">Team</a>
+                    <a href="news.html">News</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Projects</h3>
+                    <a href="venturebot.html">VentureBots</a>
+                    <a href="uniquick.html">UniQuick</a>
+                    <a href="pathshaper.html">PathShaper</a>
+                    <a href="canvas-mcp.html">Canvas MCP</a>
+                    <a href="illiniclaw.html">IlliniClaw</a>
+                    <a href="programos.html">ProgramOS</a>
+                    <a href="giesclaw.html">GiesClaw</a>
+                    <a href="inquiring-agents.html">Inquiring Agents</a>
+                    <a href="cognitive-swarm.html">The Cognitive Swarm</a>
+                    <a href="mindforum.html">MindForum</a>
+                    <a href="hackclaw.html">HackClaw</a>
+                    <a href="text-2-sql.html">Text-2-SQL Agent</a>
+                    <a href="gieschat.html">GiesChat</a>
+                    <a href="project-claw.html">ProjectClaw</a>
+                    <a href="agent-docs.html">AgentDocs</a>
+                    <a href="figures-as-interfaces.html">Figures as Interfaces</a>
+                    <a href="harvest-classifier.html">Harvest Classifier</a>
+                    <a href="skills-sh.html">Skills.sh Tracker</a>
+                    <a href="gies-ai-skills.html">Gies AI Skills</a>
+                    <a href="anidoodle-studio.html">Anidoodle Studio</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <a href="https://github.com/vishalsachdev/AgentLab/issues/new/choose" target="_blank" rel="noopener">Submit an Issue</a>
+                    <a href="https://github.com/gies-ai-experiments" target="_blank">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025-2026 AgentLab &middot; Gies College of Business, University of Illinois</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f6e8d77284b0466eb2ca753f03d64ec0"}'></script>
+</body>
+</html>

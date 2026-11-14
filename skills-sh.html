@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Skills.sh Tracker is an independent, open-source longitudinal study of the third-party skills.sh directory of AI agent skills: daily snapshots of the trending list, enriched with GitHub metadata and served through a six-page public dashboard.">
+    <title>Skills.sh Tracker - Longitudinal Analysis of the Agent Skills Ecosystem | AgentLab</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">Agent<span>Lab</span></a>
+            <ul class="nav-links">
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="news.html">News</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Home</a> / <a href="projects.html">Projects</a> / Skills.sh Tracker
+        </div>
+    </div>
+
+    <!-- Project Hero -->
+    <section class="project-hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Skills.sh Tracker</h1>
+                    <p>skills.sh is a third-party directory where developers publish and install skills for AI coding agents. It shows install counts, but it gives no easy way to tell which skills are maintained, which are growing, or what kinds of skills exist. Skills.sh Tracker is an independent, open-source analysis: a scheduled job saves a snapshot of the skills.sh trending list, adds GitHub metadata for each skill's repo, and publishes the result as a six-page public dashboard. As of November 14, 2026 it holds 217 snapshots, starting February 15, 2026. It is not affiliated with skills.sh.</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">217</span>
+                            <span class="stat-label">Snapshots</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">600</span>
+                            <span class="stat-label">Skills Each</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">6</span>
+                            <span class="stat-label">Dashboard Pages</span>
+                        </div>
+                    </div>
+                    <div class="cta-buttons">
+                        <a href="https://vishalsachdev.github.io/skills-sh/" class="btn btn-primary">Live Dashboard</a>
+                        <a href="https://github.com/vishalsachdev/skills-sh" class="btn btn-secondary">View on GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard pages -->
+    <section class="journey-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>One Dataset, Three Audiences</h2>
+                <p class="section-subtitle">Each dashboard page answers a different question from the same daily snapshots</p>
+            </div>
+
+            <div class="journey-steps">
+                <div class="step-detail">
+                    <div class="step-number">&#128269;</div>
+                    <div class="step-content">
+                        <h3>Developers Choosing Skills</h3>
+                        <p>Find well-maintained skills before installing them, and compare candidates side by side.</p>
+                        <ul class="outputs-list">
+                            <li>Scout: sortable leaderboard with a 0&ndash;100 Health Score and Active/Recent/Stale freshness badges</li>
+                            <li>Compare: 2&ndash;4 skills in a radar chart and table, with risk flags such as a missing license or a stale repo</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-detail">
+                    <div class="step-number">&#128200;</div>
+                    <div class="step-content">
+                        <h3>Skill Authors</h3>
+                        <p>See which repo traits go with high install counts and who leads the ecosystem.</p>
+                        <ul class="outputs-list">
+                            <li>Publisher: install distribution, language breakdown, stars vs. installs, and repo age vs. installs</li>
+                            <li>Spearman rank correlation table for &ldquo;what predicts high installs?&rdquo;</li>
+                            <li>Publisher leaderboard by total installs</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-detail">
+                    <div class="step-number">&#128301;</div>
+                    <div class="step-content">
+                        <h3>Researchers and Observers</h3>
+                        <p>Follow how the ecosystem changes over time and what kinds of skills it contains.</p>
+                        <ul class="outputs-list">
+                            <li>Trends: install growth chart, top movers, and per-skill sparklines from all snapshots</li>
+                            <li>Categories: a 12-category taxonomy (AI &amp; ML, Developer Workflow, Frontend &amp; UI, and more) assigned by Gemini Flash</li>
+                            <li>About: data sources, Health Score method, and research questions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Architecture -->
+    <section class="tech-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Technical Architecture</h2>
+                <p class="section-subtitle">A small, scheduled data pipeline and a static site with no build step</p>
+            </div>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <span class="tech-icon">&#128197;</span>
+                    <h3>Collection</h3>
+                    <ul class="tech-list">
+                        <li>Scrapes the skills.sh trending page once a day</li>
+                        <li>Enriches each repo via the GitHub CLI: stars, forks, issues, language, license, topics, dates</li>
+                        <li>Saves one timestamped JSON snapshot per day</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <span class="tech-icon">&#9881;</span>
+                    <h3>Analysis</h3>
+                    <ul class="tech-list">
+                        <li>Python scripts for daily trend reports and a pre-aggregated timeseries</li>
+                        <li>Gemini 2.5 Flash classification, cached so only new skills are sent</li>
+                        <li>Health Score: recency 40%, community 30%, documentation 30%</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <span class="tech-icon">&#128202;</span>
+                    <h3>Dashboard</h3>
+                    <ul class="tech-list">
+                        <li>Vanilla HTML, CSS and JavaScript</li>
+                        <li>Chart.js for all charts</li>
+                        <li>Hosted on GitHub Pages</li>
+                        <li>Cookie-free Cloudflare Web Analytics</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <span class="tech-icon">&#128275;</span>
+                    <h3>Open Data</h3>
+                    <ul class="tech-list">
+                        <li>Every snapshot is public in the repo&rsquo;s <code>snapshots/</code> folder</li>
+                        <li>Daily trend reports in <code>analysis/daily/</code></li>
+                        <li>Category assignments in <code>analysis/categories.json</code></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Findings -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>What the Data Shows So Far</h2>
+                <p class="section-subtitle">Figures from the repo&rsquo;s own snapshots and analysis files, as of November 14, 2026</p>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>A Fast-Moving List</h3>
+                    <p>217 snapshots cover February 15 to November 14, 2026 (some days are missing). Each one holds the 600 skills on the trending list, yet 4,955 distinct skills have appeared in at least one snapshot. The November 14 report counts 55 skills that were not in the previous snapshot.</p>
+                </div>
+                <div class="content-card">
+                    <h3>Concentrated Early Growth</h3>
+                    <p>The first trend report (February 15&ndash;19, 2026) found that install counts on the tracked list grew 50% in four days, and that the top 10 movers took about 60% of the new installs. The most common kind of skill was &ldquo;best practices for framework X.&rdquo;</p>
+                </div>
+                <div class="content-card">
+                    <h3>What Kinds of Skills</h3>
+                    <p>In the November 14 classification of 600 skills, AI &amp; ML is the largest category (95 skills), followed by Platform SDK (84) and Developer Workflow (63). 161 skills did not fit any of the 12 categories.</p>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Independent Analysis</h3>
+                    <p>skills.sh is run by a third party. This project only reads its public trending page and public GitHub data. Install counts are as skills.sh reports them, and the Health Score is a directional signal from public metadata, not a verdict. Read a skill&rsquo;s code before you install it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <a href="projects.html">Projects</a>
+                    <a href="team.html">Team</a>
+                    <a href="news.html">News</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Projects</h3>
+                    <a href="venturebot.html">VentureBots</a>
+                    <a href="uniquick.html">UniQuick</a>
+                    <a href="pathshaper.html">PathShaper</a>
+                    <a href="canvas-mcp.html">Canvas MCP</a>
+                    <a href="illiniclaw.html">IlliniClaw</a>
+                    <a href="programos.html">ProgramOS</a>
+                    <a href="giesclaw.html">GiesClaw</a>
+                    <a href="inquiring-agents.html">Inquiring Agents</a>
+                    <a href="cognitive-swarm.html">The Cognitive Swarm</a>
+                    <a href="mindforum.html">MindForum</a>
+                    <a href="hackclaw.html">HackClaw</a>
+                    <a href="text-2-sql.html">Text-2-SQL Agent</a>
+                    <a href="gieschat.html">GiesChat</a>
+                    <a href="project-claw.html">ProjectClaw</a>
+                    <a href="agent-docs.html">AgentDocs</a>
+                    <a href="figures-as-interfaces.html">Figures as Interfaces</a>
+                    <a href="harvest-classifier.html">Harvest Classifier</a>
+                    <a href="skills-sh.html">Skills.sh Tracker</a>
+                    <a href="gies-ai-skills.html">Gies AI Skills</a>
+                    <a href="anidoodle-studio.html">Anidoodle Studio</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <a href="https://github.com/vishalsachdev/AgentLab/issues/new/choose" target="_blank" rel="noopener">Submit an Issue</a>
+                    <a href="https://github.com/gies-ai-experiments" target="_blank">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025-2026 AgentLab &middot; Gies College of Business, University of Illinois</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f6e8d77284b0466eb2ca753f03d64ec0"}'></script>
+</body>
+</html>

@@ -75,7 +75,7 @@ function addMobileNavigationStyles() {
             display: none;
             background: none;
             border: none;
-            color: white;
+            color: var(--navy);
             font-size: 1.5rem;
             cursor: pointer;
             padding: 0.5rem;
@@ -84,7 +84,7 @@ function addMobileNavigationStyles() {
         }
         
         .mobile-menu-btn:hover {
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: rgba(19, 41, 75, 0.08);
         }
         
         @media (max-width: 768px) {

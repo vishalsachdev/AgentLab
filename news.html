@@ -131,7 +131,7 @@
 
 
         .news-category.milestone {
-            background: var(--orange);
+            background: var(--orange-text);
         }
 
         .news-category.partnership {
@@ -157,7 +157,7 @@
         }
 
         .read-more {
-            color: var(--orange);
+            color: var(--orange-text);
             text-decoration: none;
             font-weight: 600;
             display: inline-flex;
@@ -167,7 +167,7 @@
         }
 
         .read-more:hover {
-            color: var(--orange-dark);
+            color: var(--orange-text-dark);
         }
 
         .no-results {
@@ -200,7 +200,7 @@
         }
 
         .load-more-btn:hover {
-            background: var(--orange);
+            background: var(--orange-text);
             transform: translateY(-1px);
         }
 
@@ -294,6 +294,20 @@
 
             <!-- News Grid -->
             <div class="news-grid" id="newsGrid">
+                <!-- Five new projects -->
+                <article class="news-card" data-category="announcement">
+                    <div class="news-image">&#10024;</div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-date">November 14, 2026</span>
+                            <span class="news-category">Release</span>
+                        </div>
+                        <h3 class="news-title">Five New Projects on AgentLab</h3>
+                        <p class="news-excerpt">Interactive figures, agent-message triage, a skills.sh tracker, a shared AI skills catalog for Gies, and course videos drawn in code.</p>
+                        <a href="news-posts/2026-11-five-new-projects.html" class="read-more">Read More &rarr;</a>
+                    </div>
+                </article>
+
                 <!-- AgentDocs -->
                 <article class="news-card" data-category="announcement">
                     <div class="news-image">&#128221;</div>
@@ -541,6 +555,11 @@
                     <a href="gieschat.html">GiesChat</a>
                     <a href="project-claw.html">ProjectClaw</a>
                     <a href="agent-docs.html">AgentDocs</a>
+                    <a href="figures-as-interfaces.html">Figures as Interfaces</a>
+                    <a href="harvest-classifier.html">Harvest Classifier</a>
+                    <a href="skills-sh.html">Skills.sh Tracker</a>
+                    <a href="gies-ai-skills.html">Gies AI Skills</a>
+                    <a href="anidoodle-studio.html">Anidoodle Studio</a>
                 </div>
                 <div class="footer-section">
                     <h3>Connect</h3>
@@ -549,7 +568,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 AgentLab &mdash; Gies College of Business, University of Illinois</p>
+                <p>&copy; 2025-2026 AgentLab &middot; Gies College of Business, University of Illinois</p>
             </div>
         </div>
     </footer>

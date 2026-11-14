@@ -23,7 +23,7 @@
     <section class="hero">
         <div class="container">
             <h1>Multi-Agent AI for Education</h1>
-            <p>Student-led development at Gies College of Business exploring how intelligent agent teams can transform learning experiences</p>
+            <p>Built by students and faculty at Gies College of Business, exploring how intelligent agent teams can transform learning and the work around it</p>
             <div class="cta-buttons">
                 <a href="projects.html" class="btn btn-primary">Our Projects</a>
                 <a href="team.html" class="btn btn-secondary">Meet the Team</a>
@@ -188,23 +188,25 @@
                     <div class="project-card-icon orange">&#128172;</div>
                     <div>
                         <h3>IlliniClaw</h3>
-                        <span class="project-tag">WhatsApp AI Blueprint</span>
+                        <span class="project-tag">Live &middot; Fall 2026</span>
                     </div>
                 </div>
                 <div class="project-card-body">
-                    <p>Open architecture spec for WhatsApp AI teaching assistants. Feed it to any AI coding agent and get a working bot for your course. Currently being tested with 36 students in BADM 554.</p>
+                    <p>IlliniClaw is an open spec for course-specific AI teaching assistants inside the messaging apps students already use. Its live BADM 554 deployment runs two Telegram tutor bots, one per section, on one codebase. The in-person bot adds a learner-written exam question bank and an hourly learning loop that keeps learner text on the server.</p>
                 </div>
                 <div class="project-card-stats">
-                    <span class="stat"><strong>36</strong> Students</span>
-                    <span class="stat"><strong>109</strong> Sessions</span>
-                    <span class="stat"><strong>97+</strong> Hours Engagement</span>
+                    <span class="stat"><strong>2</strong> Course Bots</span>
+                    <span class="stat"><strong>747</strong> Tests</span>
+                    <span class="stat"><strong>72</strong> Eval Scenarios</span>
+                    <span class="stat"><strong>12</strong> Bot Commands</span>
                 </div>
                 <div class="tech-tags">
                     <span class="tech-tag">Node.js</span>
-                    <span class="tech-tag">Claude AI</span>
-                    <span class="tech-tag">WhatsApp</span>
-                    <span class="tech-tag">PostgreSQL</span>
-                    <span class="tech-tag">Canvas LMS</span>
+                    <span class="tech-tag">Telegram</span>
+                    <span class="tech-tag">Azure OpenAI</span>
+                    <span class="tech-tag">SQLite</span>
+                    <span class="tech-tag">RAG</span>
+                    <span class="tech-tag">Evals</span>
                 </div>
                 <div class="project-card-footer">
                     <a href="illiniclaw.html" class="btn btn-sm-primary">Learn More</a>
@@ -503,6 +505,151 @@
                 </div>
             </div>
 
+            <!-- Figures as Interfaces -->
+            <div class="project-card" style="margin-top: 1.5rem;">
+                <div class="project-card-header">
+                    <div class="project-card-icon navy">&#128202;</div>
+                    <div>
+                        <h3>Figures as Interfaces</h3>
+                        <span class="project-tag">Charts That Keep Their SQL, Rows &amp; History</span>
+                    </div>
+                </div>
+                <div class="project-card-body">
+                    <p>An open implementation of the paper &ldquo;Figures as Interfaces&rdquo; (arXiv:2604.08491); it is not the authors&rsquo; own system. Each figure keeps its Vega-Lite spec, its DuckDB SQL, the data rows behind every mark, and its history. Select marks to get the exact rows behind them, ask a follow-up that becomes the next chart, and replay any figure from a plain JSON artifact.</p>
+                </div>
+                <div class="project-card-stats">
+                    <span class="stat"><strong>DuckDB</strong> Engine</span>
+                    <span class="stat"><strong>50,000</strong> Sampled Taxi Trips</span>
+                    <span class="stat"><strong>44</strong> Offline Tests</span>
+                </div>
+                <div class="tech-tags">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">DuckDB</span>
+                    <span class="tech-tag">Vega-Lite</span>
+                    <span class="tech-tag">JSON Schema</span>
+                </div>
+                <div class="project-card-footer">
+                    <a href="figures-as-interfaces.html" class="btn btn-sm-primary">Project Details</a>
+                    <a href="https://github.com/Business-Analytics-at-Gies/figures-as-interfaces" class="btn btn-sm-outline">GitHub</a>
+                </div>
+            </div>
+
+            <!-- Harvest Classifier -->
+            <div class="project-card" style="margin-top: 1.5rem;">
+                <div class="project-card-header">
+                    <div class="project-card-icon orange">&#128269;</div>
+                    <div>
+                        <h3>Harvest Classifier</h3>
+                        <span class="project-tag">Agent Orchestration &middot; Shadow Mode</span>
+                    </div>
+                </div>
+                <div class="project-card-body">
+                    <p>An orchestrator running several coding agents has to read every agent&rsquo;s final message to find the few that need a person. Harvest Classifier runs allow-list, privacy-guard and deterministic checks first, asks a model six yes/no questions and one choice only for what remains, and logs one recommended next action per message. It runs in shadow mode: it recommends and never acts.</p>
+                </div>
+                <div class="project-card-stats">
+                    <span class="stat"><strong>5</strong> Next Actions</span>
+                    <span class="stat"><strong>311</strong> Tests</span>
+                    <span class="stat"><strong>0</strong> Required Deps</span>
+                </div>
+                <div class="tech-tags">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Shadow Mode</span>
+                    <span class="tech-tag">Agent Orchestration</span>
+                    <span class="tech-tag">LLM Classification</span>
+                </div>
+                <div class="project-card-footer">
+                    <a href="harvest-classifier.html" class="btn btn-sm-primary">Project Details</a>
+                    <a href="https://github.com/vishalsachdev/harvest-classifier" class="btn btn-sm-outline">GitHub</a>
+                </div>
+            </div>
+
+            <!-- Skills.sh Tracker -->
+            <div class="project-card" style="margin-top: 1.5rem;">
+                <div class="project-card-header">
+                    <div class="project-card-icon navy">&#128200;</div>
+                    <div>
+                        <h3>Skills.sh Tracker</h3>
+                        <span class="project-tag">Independent Daily Tracking of Agent Skills</span>
+                    </div>
+                </div>
+                <div class="project-card-body">
+                    <p>An independent, open-source study of skills.sh, a third-party directory of skills for AI coding agents. A scheduled job saves the 600-skill trending list, adds GitHub metadata for each skill&rsquo;s repo, and publishes a six-page dashboard that helps developers find maintained skills, compare them, and follow trends over time.</p>
+                </div>
+                <div class="project-card-stats">
+                    <span class="stat"><strong>217</strong> Snapshots (Nov 2026)</span>
+                    <span class="stat"><strong>600</strong> Skills per Snapshot</span>
+                    <span class="stat"><strong>6</strong> Dashboard Pages</span>
+                </div>
+                <div class="tech-tags">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">GitHub CLI</span>
+                    <span class="tech-tag">Gemini Flash</span>
+                    <span class="tech-tag">Chart.js</span>
+                </div>
+                <div class="project-card-footer">
+                    <a href="skills-sh.html" class="btn btn-sm-primary">Project Details</a>
+                    <a href="https://vishalsachdev.github.io/skills-sh/" class="btn btn-sm-outline">Live Dashboard</a>
+                </div>
+            </div>
+
+            <!-- Gies AI Skills -->
+            <div class="project-card" style="margin-top: 1.5rem;">
+                <div class="project-card-header">
+                    <div class="project-card-icon orange">&#129520;</div>
+                    <div>
+                        <h3>Gies AI Skills</h3>
+                        <span class="project-tag">Shared AI Skills for Faculty &amp; Staff</span>
+                    </div>
+                </div>
+                <div class="project-card-body">
+                    <p>A shared catalog that turns repeatable college processes into written AI skills for Gies faculty and staff. Each package is designed to pair instructions for Claude and Codex with a version to paste into ChatGPT, with clear stops before any save or submission. Entries are candidates or drafts until they are approved for use.</p>
+                </div>
+                <div class="project-card-stats">
+                    <span class="stat"><strong>60</strong> Cataloged Processes</span>
+                    <span class="stat"><strong>4</strong> Draft Packages</span>
+                    <span class="stat"><strong>56</strong> Candidates</span>
+                </div>
+                <div class="tech-tags">
+                    <span class="tech-tag">Claude</span>
+                    <span class="tech-tag">Codex</span>
+                    <span class="tech-tag">ChatGPT</span>
+                    <span class="tech-tag">Agent Skills</span>
+                </div>
+                <div class="project-card-footer">
+                    <a href="gies-ai-skills.html" class="btn btn-sm-primary">Project Details</a>
+                    <a href="https://github.com/vishalsachdev/AgentLab/issues/new/choose" class="btn btn-sm-outline">Suggest a Process</a>
+                </div>
+            </div>
+
+            <!-- Anidoodle Studio -->
+            <div class="project-card" style="margin-top: 1.5rem;">
+                <div class="project-card-header">
+                    <div class="project-card-icon navy">&#9999;&#65039;</div>
+                    <div>
+                        <h3>Anidoodle Studio</h3>
+                        <span class="project-tag">Course Explainer Videos Drawn in Code</span>
+                    </div>
+                </div>
+                <div class="project-card-body">
+                    <p>A pipeline for course explainer videos drawn entirely in code, one folder per video, each with narration, captions and a decision log. It is built on <a href="https://github.com/alexgreensh/anidoodle">anidoodle</a>, the open-source drawing engine by alexgreensh (Apache-2.0); our work is the course-video pipeline and the videos, not anidoodle itself.</p>
+                </div>
+                <div class="project-card-stats">
+                    <span class="stat"><strong>5</strong> Videos Built</span>
+                    <span class="stat"><strong>3</strong> On MediaSpace</span>
+                    <span class="stat"><strong>2</strong> Drawing Engines</span>
+                </div>
+                <div class="tech-tags">
+                    <span class="tech-tag">anidoodle</span>
+                    <span class="tech-tag">p5.brush</span>
+                    <span class="tech-tag">Gemini TTS</span>
+                    <span class="tech-tag">HyperFrames</span>
+                </div>
+                <div class="project-card-footer">
+                    <a href="anidoodle-studio.html" class="btn btn-sm-primary">Project Details</a>
+                    <a href="https://github.com/alexgreensh/anidoodle" class="btn btn-sm-outline">anidoodle on GitHub</a>
+                </div>
+            </div>
+
             <div style="text-align: center; margin-top: 2.5rem;">
                 <a href="projects.html" class="btn btn-outline">View All Projects</a>
             </div>
@@ -519,6 +666,14 @@
             <div class="news-grid">
                 <article class="news-card">
                     <div class="news-content">
+                        <div class="news-meta">November 14, 2026 &middot; Release</div>
+                        <h3 class="news-title">Five New Projects on AgentLab</h3>
+                        <p class="news-excerpt">Interactive figures, agent-message triage, a skills.sh tracker, a shared AI skills catalog for Gies, and course videos drawn in code...</p>
+                        <a href="news-posts/2026-11-five-new-projects.html" class="read-more">Read More &rarr;</a>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-content">
                         <div class="news-meta">July 6, 2026 &middot; Release</div>
                         <h3 class="news-title">AgentDocs: Shared Documents Where AI Agents Are Real Collaborators</h3>
                         <p class="news-excerpt">Two self-hosted services, one idea&mdash;Proof for live co-editing and mdocs for async review, both keyed by an unguessable capability link instead of accounts...</p>
@@ -531,14 +686,6 @@
                         <h3 class="news-title">GiesChat: A Self-Hosted AI Chat Platform for Campus</h3>
                         <p class="news-excerpt">A campus-controlled chat interface that unifies Claude, GPT, Gemini, DeepSeek, and dozens of other providers with agents, MCP skills, artifacts, and code interpretation...</p>
                         <a href="news-posts/2026-07-gieschat-launch.html" class="read-more">Read More &rarr;</a>
-                    </div>
-                </article>
-                <article class="news-card">
-                    <div class="news-content">
-                        <div class="news-meta">July 3, 2026 &middot; Release</div>
-                        <h3 class="news-title">ProjectClaw: A Slack AI Assistant for Project Management</h3>
-                        <p class="news-excerpt">A Slack-based assistant that connects GitHub repos with Granola meeting transcripts to answer status questions, cite PRs, and post daily standups and weekly summaries...</p>
-                        <a href="news-posts/2026-07-projectclaw-launch.html" class="read-more">Read More &rarr;</a>
                     </div>
                 </article>
             </div>
@@ -572,6 +719,11 @@
                     <a href="gieschat.html">GiesChat</a>
                     <a href="project-claw.html">ProjectClaw</a>
                     <a href="agent-docs.html">AgentDocs</a>
+                    <a href="figures-as-interfaces.html">Figures as Interfaces</a>
+                    <a href="harvest-classifier.html">Harvest Classifier</a>
+                    <a href="skills-sh.html">Skills.sh Tracker</a>
+                    <a href="gies-ai-skills.html">Gies AI Skills</a>
+                    <a href="anidoodle-studio.html">Anidoodle Studio</a>
                 </div>
                 <div class="footer-section">
                     <h3>Connect</h3>
@@ -580,7 +732,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 AgentLab &mdash; Gies College of Business, University of Illinois</p>
+                <p>&copy; 2025-2026 AgentLab &middot; Gies College of Business, University of Illinois</p>
             </div>
         </div>
     </footer>

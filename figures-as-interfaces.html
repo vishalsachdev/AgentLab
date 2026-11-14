@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Figures as Interfaces - Charts You Can Query and Replay | AgentLab</title>
+    <meta name="description" content="An open implementation of the ideas in the paper Figures as Interfaces (arXiv:2604.08491): each chart keeps its SQL, its data rows and its history, so a person or an AI assistant can select marks, get the rows behind them and ask the next question. Built on DuckDB and Vega-Lite with NYC taxi data.">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">Agent<span>Lab</span></a>
+            <ul class="nav-links">
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="news.html">News</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Home</a> / <a href="projects.html">Projects</a> / Figures as Interfaces
+        </div>
+    </div>
+
+    <!-- Project Hero -->
+    <section class="project-hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Figures as Interfaces</h1>
+                    <p>Most charts are dead pictures: once rendered, the query and the rows behind them are gone. Figures as Interfaces keeps them together. Each figure stores its Vega-Lite spec, the DuckDB SQL that produced it, the data rows behind every mark, and metadata about when and why it was made. A person or an AI assistant can select part of a chart, get the exact rows behind the selection, and ask a follow-up question that becomes the next chart. This is an open, early-stage implementation of the ideas in a 2026 research paper, built for teaching at Gies.</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">DuckDB</span>
+                            <span class="stat-label">Query Engine</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">50,000</span>
+                            <span class="stat-label">Taxi Trips</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">44</span>
+                            <span class="stat-label">Offline Tests</span>
+                        </div>
+                    </div>
+                    <div class="cta-buttons">
+                        <a href="https://github.com/Business-Analytics-at-Gies/figures-as-interfaces" class="btn btn-primary">View on GitHub</a>
+                        <a href="https://arxiv.org/abs/2604.08491" class="btn btn-secondary">Read the Paper</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Credit -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Paper Behind It</h2>
+                <p class="section-subtitle">An open implementation, not the authors' work</p>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Source</h3>
+                    <p><strong>Figures as Interfaces: Toward LLM-Native Artifacts for Scientific Discovery</strong>, by Yifang Wang, Rui Sheng, Erzhuo Shao, Yifan Qian, Haotian Li, Nan Cao and Dashun Wang. arXiv:2604.08491 (2026).</p>
+                </div>
+                <div class="content-card">
+                    <h3>Not Affiliated</h3>
+                    <p>This repository is not affiliated with the paper's authors. It is a minimal implementation of the figure representation and its mappings. It does not reproduce the authors' system or their evaluation results.</p>
+                </div>
+                <div class="content-card">
+                    <h3>The Authors' Demo</h3>
+                    <p>The authors host their own demo at <a href="https://www.llm-native-figure.com">llm-native-figure.com</a>. The paper is available at <a href="https://arxiv.org/abs/2604.08491">arxiv.org/abs/2604.08491</a>.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="journey-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>How a Figure Becomes an Interface</h2>
+                <p class="section-subtitle">The demo runs the paper's linked-figure loop on real NYC taxi trips</p>
+            </div>
+
+            <div class="journey-steps">
+                <div class="step-detail">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Ask for a Chart</h3>
+                        <p>A planner turns an instruction such as "Plot hourly trip counts for Manhattan in January 2024" into a short list of allowlisted actions. A small compiler turns those actions into DuckDB SQL. No model-written SQL or Python is executed.</p>
+                        <ul class="outputs-list">
+                            <li>Default planner is rule-based and works offline</li>
+                            <li>An optional planner hook can plug in a different planner</li>
+                            <li>Every mark gets an id that maps to all of its source rows</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-detail">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Select Marks, Ask the Next Question</h3>
+                        <p>Select the evening hours (17 to 20) on the hourly chart and ask to rank pickup zones. The selection becomes explicit filters, and the answer is a new bar chart linked to the first one. Selecting the morning hours (7 to 10) updates the ranking.</p>
+                        <ul class="outputs-list">
+                            <li>Selections return datum ids, not screen coordinates</li>
+                            <li>Follow-up figures record their parent figure</li>
+                            <li>On the sample, the top evening zone is Midtown Center; the top morning zone is Upper East Side North</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-detail">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Save, Reload, Replay</h3>
+                        <p>Figures are stored in an artifact: a JSON ledger of the exploration with version history. Any figure can be re-executed from the artifact, and the replay checks that the data, mappings and specs match.</p>
+                        <ul class="outputs-list">
+                            <li><code>figureflow demo</code> builds three linked figures</li>
+                            <li><code>figureflow replay</code> re-executes every saved figure</li>
+                            <li>A committed example artifact and a Colab notebook are included</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Architecture -->
+    <section class="tech-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Technical Architecture</h2>
+                <p class="section-subtitle">Small, offline and reproducible</p>
+            </div>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <span class="tech-icon">&#128295;</span>
+                    <h3>Core</h3>
+                    <ul class="tech-list">
+                        <li>Python 3.12+ package <code>figureflow</code></li>
+                        <li>DuckDB 1.3.2 for queries</li>
+                        <li>Vega-Lite specs, PNGs via vl-convert</li>
+                        <li>Pinned dependencies with a lock file</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <span class="tech-icon">&#128202;</span>
+                    <h3>Data</h3>
+                    <ul class="tech-list">
+                        <li>NYC TLC yellow taxi trips, January 2024</li>
+                        <li>Deterministic 50,000-trip sample, committed</li>
+                        <li>Taxi zone lookup for pickup zones</li>
+                        <li>Manifest with hashes and the sampling SQL</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <span class="tech-icon">&#128196;</span>
+                    <h3>Open Format</h3>
+                    <ul class="tech-list">
+                        <li>Figures and artifacts are plain JSON</li>
+                        <li>JSON Schema in <code>docs/</code></li>
+                        <li>Readable anywhere that parses JSON and renders Vega-Lite</li>
+                        <li>The Python package is the reference, not a requirement</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <span class="tech-icon">&#128274;</span>
+                    <h3>Safety and Testing</h3>
+                    <ul class="tech-list">
+                        <li>44 pytest tests, network sockets disabled</li>
+                        <li>Allowlisted actions compile to SQL</li>
+                        <li>No API key or download needed after install</li>
+                        <li>Example artifact validated against the schema</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Built for Teaching</h2>
+                <p class="section-subtitle">A teaching and research build from Gies College of Business</p>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Course Data</h3>
+                    <p>The project was started for students in BADM 554 (Enterprise Database Management) and BDI 513 (Data Storytelling). The demo uses the same NYC taxi data the courses use.</p>
+                </div>
+                <div class="content-card">
+                    <h3>Notebook Friendly</h3>
+                    <p>Artifacts are designed to load in a Python notebook such as Colab, in a Wolfram notebook, or in any tool that reads JSON and renders Vega-Lite. A Colab notebook ships in <code>examples/</code>.</p>
+                </div>
+                <div class="content-card">
+                    <h3>Early and Open</h3>
+                    <p>The project is at an early stage. The repository plan describes the architecture and the minimal slice, and a contributing guide explains how to join. Licensed CC BY-NC-SA 4.0.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <a href="projects.html">Projects</a>
+                    <a href="team.html">Team</a>
+                    <a href="news.html">News</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Projects</h3>
+                    <a href="venturebot.html">VentureBots</a>
+                    <a href="uniquick.html">UniQuick</a>
+                    <a href="pathshaper.html">PathShaper</a>
+                    <a href="canvas-mcp.html">Canvas MCP</a>
+                    <a href="illiniclaw.html">IlliniClaw</a>
+                    <a href="programos.html">ProgramOS</a>
+                    <a href="giesclaw.html">GiesClaw</a>
+                    <a href="inquiring-agents.html">Inquiring Agents</a>
+                    <a href="cognitive-swarm.html">The Cognitive Swarm</a>
+                    <a href="mindforum.html">MindForum</a>
+                    <a href="hackclaw.html">HackClaw</a>
+                    <a href="text-2-sql.html">Text-2-SQL Agent</a>
+                    <a href="gieschat.html">GiesChat</a>
+                    <a href="project-claw.html">ProjectClaw</a>
+                    <a href="agent-docs.html">AgentDocs</a>
+                    <a href="figures-as-interfaces.html">Figures as Interfaces</a>
+                    <a href="harvest-classifier.html">Harvest Classifier</a>
+                    <a href="skills-sh.html">Skills.sh Tracker</a>
+                    <a href="gies-ai-skills.html">Gies AI Skills</a>
+                    <a href="anidoodle-studio.html">Anidoodle Studio</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <a href="https://github.com/vishalsachdev/AgentLab/issues/new/choose" target="_blank" rel="noopener">Submit an Issue</a>
+                    <a href="https://github.com/gies-ai-experiments" target="_blank">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025-2026 AgentLab &middot; Gies College of Business, University of Illinois</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f6e8d77284b0466eb2ca753f03d64ec0"}'></script>
+</body>
+</html>

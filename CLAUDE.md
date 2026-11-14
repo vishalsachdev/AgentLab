@@ -1,6 +1,6 @@
 # AgentLab
 
-Static website for AgentLab — student-led multi-agent AI for education at Gies College of Business.
+Static website for AgentLab — multi-agent AI for education at Gies College of Business, built by students and faculty (not only student-led; Vishal, 2026-11-14).
 
 ## Deploy
 
@@ -25,8 +25,8 @@ Cloudflare Pages via wrangler (not GitHub Pages — Actions is disabled on this 
 ## Structure
 
 - `index.html` — Homepage with project showcase and latest news
-- `projects.html` — All 15 projects with stats and tech tags
-- Project detail pages: `venturebot.html`, `uniquick.html`, `pathshaper.html`, `canvas-mcp.html`, `illiniclaw.html`, `programos.html`, `giesclaw.html`, `inquiring-agents.html`, `cognitive-swarm.html`, `mindforum.html`, `hackclaw.html`, `text-2-sql.html`, `gieschat.html`, `project-claw.html`, `agent-docs.html`
+- `projects.html` — All 20 projects with stats and tech tags
+- Project detail pages: `venturebot.html`, `uniquick.html`, `pathshaper.html`, `canvas-mcp.html`, `illiniclaw.html`, `programos.html`, `giesclaw.html`, `inquiring-agents.html`, `cognitive-swarm.html`, `mindforum.html`, `hackclaw.html`, `text-2-sql.html`, `gieschat.html`, `project-claw.html`, `agent-docs.html`, `figures-as-interfaces.html`, `harvest-classifier.html`, `skills-sh.html`, `gies-ai-skills.html`, `anidoodle-studio.html`
 - `team.html` — Current team (Spring 2026) + semester timeline
 - `news.html` — News grid with filter buttons
 - `news-posts/` — Individual news article pages
@@ -75,5 +75,5 @@ Caught 2026-08-21 while assembling evidence for a college report.
    disagree on whether the pilot was summer 2025 or current. Attribute it as a self-reported
    figure or drop it.
 
-**Fix the site copy when convenient** — as long as it stands, anyone citing this lab in good
+**Figure 1 removed from the site 2026-11-14** (cards, `illiniclaw.html`, the March news post; all usage stats dropped on Vishal's call). Also outdated: the bot is not dormant; since 2026-09 BADM 554 runs two Telegram bots (WhatsApp retired 2026-09-27). **Figure 2 still stands; fix it when convenient** — as long as it stands, anyone citing this lab in good
 faith will repeat the error.

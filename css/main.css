@@ -11,6 +11,9 @@
     --orange: #ff6900;
     --orange-dark: #e55d00;
     --orange-light: #ff8533;
+    /* Text-safe orange: white on it and it on white pass WCAG AA (5.2:1 / 7.3:1). Use --orange only for decoration and on navy. */
+    --orange-text: #c2410c;
+    --orange-text-dark: #9a3412;
     --bg: #ffffff;
     --bg-alt: #f5f7fa;
     --text: #1a1a2e;
@@ -66,7 +69,7 @@ nav {
 }
 
 .logo span {
-    color: var(--orange);
+    color: var(--orange-text);
 }
 
 .nav-links {
@@ -105,7 +108,7 @@ nav {
 }
 
 .breadcrumb a:hover {
-    color: var(--orange);
+    color: var(--orange-text);
 }
 
 /* === Hero Section === */
@@ -210,6 +213,8 @@ nav {
 }
 
 .stat-item {
+    min-width: 0;
+    overflow-wrap: anywhere;
     text-align: center;
     padding: 1rem;
     background: rgba(255, 255, 255, 0.08);
@@ -253,12 +258,12 @@ nav {
 }
 
 .btn-primary {
-    background: var(--orange);
+    background: var(--orange-text);
     color: white;
 }
 
 .btn-primary:hover {
-    background: var(--orange-dark);
+    background: var(--orange-text-dark);
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(255, 105, 0, 0.3);
 }
@@ -428,7 +433,7 @@ nav {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: var(--orange);
+    color: var(--orange-text);
 }
 
 .project-card-body {
@@ -444,7 +449,8 @@ nav {
 
 .project-card-stats {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
     padding: 1rem 1.75rem;
     margin-top: 0.5rem;
 }
@@ -472,7 +478,7 @@ nav {
 }
 
 .project-card-footer .btn-sm-primary {
-    background: var(--orange);
+    background: var(--orange-text);
     color: white;
     border-radius: 6px;
     text-decoration: none;
@@ -481,7 +487,7 @@ nav {
 }
 
 .project-card-footer .btn-sm-primary:hover {
-    background: var(--orange-dark);
+    background: var(--orange-text-dark);
 }
 
 .project-card-footer .btn-sm-outline {
@@ -638,7 +644,7 @@ nav {
 .step-number {
     width: 56px;
     height: 56px;
-    background: var(--orange);
+    background: var(--orange-text);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -764,7 +770,7 @@ nav {
 }
 
 .read-more {
-    color: var(--orange);
+    color: var(--orange-text);
     text-decoration: none;
     font-weight: 600;
     font-size: 0.9rem;
@@ -772,7 +778,7 @@ nav {
 }
 
 .read-more:hover {
-    color: var(--orange-dark);
+    color: var(--orange-text-dark);
 }
 
 /* === Technical Architecture === */
@@ -899,7 +905,7 @@ nav {
 }
 
 .contributor-name { font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 0.35rem; }
-.contributor-role { color: var(--orange); font-weight: 600; margin-bottom: 0.75rem; font-size: 0.9rem; }
+.contributor-role { color: var(--orange-text); font-weight: 600; margin-bottom: 0.75rem; font-size: 0.9rem; }
 .contributor-description { color: var(--text-muted); line-height: 1.6; font-size: 0.925rem; }
 
 /* === Demo / CTA Section === */
@@ -1016,7 +1022,7 @@ footer {
     .hero p { font-size: 1.05rem; }
 
     .hero-text h1 { font-size: 2.25rem; }
-    .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .hero-stats { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.5rem; }
     .stat-number { font-size: 1.5rem; }
 
     .nav-links { gap: 0.25rem; }

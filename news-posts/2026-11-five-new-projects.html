@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Five New Projects on AgentLab - AgentLab</title>
+    <meta name="description" content="AgentLab adds five projects: Figures as Interfaces, Harvest Classifier, Skills.sh Tracker, Gies AI Skills and Anidoodle Studio.">
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        .article-container { max-width: 800px; margin: 0 auto; padding: 2rem 0; }
+        .article-header { text-align: center; margin-bottom: 3rem; }
+        .article-meta { color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem; }
+        .article-category { background: var(--navy); color: white; padding: 0.3rem 0.8rem; border-radius: 15px; font-size: 0.8rem; font-weight: 500; display: inline-block; margin-bottom: 1rem; }
+        .article-title { font-size: 2.5rem; margin-bottom: 1rem; color: var(--navy); line-height: 1.2; font-weight: 800; }
+        .article-excerpt { font-size: 1.2rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 2rem; }
+        .article-content { line-height: 1.8; font-size: 1rem; }
+        .article-content h2 { color: var(--navy); margin: 2rem 0 1rem 0; font-size: 1.5rem; }
+        .article-content p { margin-bottom: 1.5rem; }
+        .article-content ul { margin: 1rem 0; padding-left: 2rem; }
+        .article-content li { margin-bottom: 0.5rem; }
+        .highlight-box { background: var(--bg-alt); padding: 1.5rem; border-left: 4px solid var(--orange); margin: 2rem 0; border-radius: 0 var(--radius) var(--radius) 0; }
+        .navigation-links { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .back-link { color: var(--orange-text); text-decoration: none; font-weight: 600; }
+        .back-link:hover { color: var(--orange-text-dark); }
+        @media (max-width: 768px) {
+            .article-title { font-size: 2rem; }
+            .article-container { padding: 1rem; }
+            .navigation-links { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="../index.html" class="logo">Agent<span>Lab</span></a>
+            <ul class="nav-links">
+                <li><a href="../projects.html">Projects</a></li>
+                <li><a href="../team.html">Team</a></li>
+                <li><a href="../news.html">News</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Home</a> / <a href="../news.html">News</a> / Five New Projects
+        </div>
+    </div>
+
+    <main class="container">
+        <article class="article-container">
+            <header class="article-header">
+                <div class="article-meta">Published on November 14, 2026</div>
+                <span class="article-category">Release</span>
+                <h1 class="article-title">Five New Projects on AgentLab</h1>
+                <p class="article-excerpt">AgentLab now covers faculty projects as well as student work. Five join the site today: two open-source tools, a public dashboard, a shared skills catalog for Gies, and a pipeline for course videos drawn in code.</p>
+            </header>
+
+            <div class="article-content">
+                <h2>Figures as Interfaces</h2>
+                <p><a href="../figures-as-interfaces.html">Figures as Interfaces</a> is an open, early-stage implementation of the paper &ldquo;Figures as Interfaces: Toward LLM-Native Artifacts for Scientific Discovery&rdquo; (<a href="https://arxiv.org/abs/2604.08491">arXiv:2604.08491</a>, Wang, Sheng, Shao, Qian, Li, Cao and Wang). It is not the authors&rsquo; own system. Each chart keeps its SQL, its rows and its history, so a person or an AI assistant can select marks and ask the next question. The offline demo uses 50,000 sampled January 2024 NYC taxi trips, and every saved figure can be replayed from a plain JSON artifact.</p>
+
+                <h2>Harvest Classifier</h2>
+                <p><a href="../harvest-classifier.html">Harvest Classifier</a> 0.1.0 is open source under the MIT license. It reads the final messages of coding agents and recommends one of five actions (harvest, bounce for evidence, unblock, escalate to owner, ignore) without ever acting on them. Deterministic checks run first; a model answers six yes/no questions only for what those checks cannot settle. It has been tested on 44 hand-written synthetic examples, so it reports no agreement figure yet.</p>
+
+                <h2>Skills.sh Tracker</h2>
+                <p><a href="../skills-sh.html">Skills.sh Tracker</a> is an independent study of skills.sh, a third-party directory of skills for AI coding agents. As of November 14, 2026 it has saved 217 snapshots of the 600-skill trending list since February 15, each with GitHub metadata for every skill&rsquo;s repo. Its <a href="https://vishalsachdev.github.io/skills-sh/">public six-page dashboard</a> helps developers find maintained skills, compare them side by side, and follow trends over time.</p>
+
+                <h2>Gies AI Skills</h2>
+                <p><a href="../gies-ai-skills.html">Gies AI Skills</a> is a shared catalog of AI skills for Gies faculty and staff, built from processes that already repeat across the college. As of November 14, 2026 it lists 60 processes: 4 are draft skill packages and 56 are candidates. None is approved for use yet.</p>
+
+                <h2>Anidoodle Studio</h2>
+                <p><a href="../anidoodle-studio.html">Anidoodle Studio</a> makes course explainer videos drawn entirely in code, and two of them are now part of a course week. The drawing comes from <a href="https://github.com/alexgreensh/anidoodle">anidoodle</a>, the open-source engine by alexgreensh (Apache-2.0); our part is the course-video pipeline and the videos.</p>
+
+                <h2>Also Updated: IlliniClaw</h2>
+                <p>The <a href="../illiniclaw.html">IlliniClaw</a> page now describes the Fall 2026 deployment: two Telegram tutor bots for the online and in-person sections of BADM 554, which replaced the spring WhatsApp bot. New this term are a learner-written exam question bank with AI coaching and peer rating, spaced-retrieval practice prompts, and an hourly learning loop that keeps learner text on the server. We also removed earlier usage figures from the site; one of them counted build time, not student engagement.</p>
+
+                <div class="highlight-box">
+                    <p><strong>Have a process worth turning into a skill, or a project to share?</strong> <a href="https://github.com/vishalsachdev/AgentLab/issues/new/choose">Open an issue</a>. The issue form is public, so leave out names and private details.</p>
+                </div>
+            </div>
+
+            <nav class="navigation-links">
+                <a href="../news.html" class="back-link">&larr; Back to News</a>
+                <a href="../projects.html" class="back-link">See All Projects &rarr;</a>
+            </nav>
+        </article>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <a href="../projects.html">Projects</a>
+                    <a href="../team.html">Team</a>
+                    <a href="../news.html">News</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Projects</h3>
+                    <a href="../venturebot.html">VentureBots</a>
+                    <a href="../uniquick.html">UniQuick</a>
+                    <a href="../pathshaper.html">PathShaper</a>
+                    <a href="../canvas-mcp.html">Canvas MCP</a>
+                    <a href="../illiniclaw.html">IlliniClaw</a>
+                    <a href="../programos.html">ProgramOS</a>
+                    <a href="../giesclaw.html">GiesClaw</a>
+                    <a href="../inquiring-agents.html">Inquiring Agents</a>
+                    <a href="../cognitive-swarm.html">The Cognitive Swarm</a>
+                    <a href="../mindforum.html">MindForum</a>
+                    <a href="../hackclaw.html">HackClaw</a>
+                    <a href="../text-2-sql.html">Text-2-SQL Agent</a>
+                    <a href="../gieschat.html">GiesChat</a>
+                    <a href="../project-claw.html">ProjectClaw</a>
+                    <a href="../agent-docs.html">AgentDocs</a>
+                    <a href="../figures-as-interfaces.html">Figures as Interfaces</a>
+                    <a href="../harvest-classifier.html">Harvest Classifier</a>
+                    <a href="../skills-sh.html">Skills.sh Tracker</a>
+                    <a href="../gies-ai-skills.html">Gies AI Skills</a>
+                    <a href="../anidoodle-studio.html">Anidoodle Studio</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <a href="https://github.com/vishalsachdev/AgentLab/issues/new/choose" target="_blank" rel="noopener">Submit an Issue</a>
+                    <a href="https://github.com/gies-ai-experiments" target="_blank">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025-2026 AgentLab &middot; Gies College of Business, University of Illinois</p>
+            </div>
+        </div>
+    </footer>
+    <script src="../js/main.js"></script>
+    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f6e8d77284b0466eb2ca753f03d64ec0"}'></script>
+</body>
+</html>

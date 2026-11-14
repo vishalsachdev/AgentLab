@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IlliniClaw - WhatsApp AI Teaching Assistant Blueprint | AgentLab</title>
+    <title>IlliniClaw - AI Teaching Assistant Blueprint | AgentLab</title>
     <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
@@ -34,19 +34,19 @@
                     <div style="margin-bottom: 1.5rem;">
                         <img src="assets/illiniclaw-logo.svg" alt="IlliniClaw" style="max-width: 420px; width: 100%; border-radius: 12px;">
                     </div>
-                    <p>Most students never email the TA at 11 p.m. when they&rsquo;re stuck&mdash;but they&rsquo;ll message a WhatsApp bot. And most TAs spend office hours answering the same five questions every week. IlliniClaw is an open architecture spec for course-specific WhatsApp teaching assistants that absorb the FAQ load and route hard questions to humans. In production at Gies for BADM 554 with 36 active students.</p>
+                    <p>Most students never email the TA at 11 p.m. when they&rsquo;re stuck, but they will message a chat bot. IlliniClaw is an open architecture spec for course-specific AI teaching assistants that live in the messaging apps students already use. The published spec describes the spring 2026 WhatsApp build. In Fall 2026 the live BADM 554 deployment at Gies moved to Telegram and now runs two course bots: one for the online section and one for the in-person section.</p>
                     <div class="hero-stats">
                         <div class="stat-item">
-                            <span class="stat-number">36</span>
-                            <span class="stat-label">Active Students</span>
+                            <span class="stat-number">2</span>
+                            <span class="stat-label">Course Bots</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-number">109+</span>
-                            <span class="stat-label">Sessions &amp; Counting</span>
+                            <span class="stat-number">747</span>
+                            <span class="stat-label">Tests Passing</span>
                         </div>
                         <div class="stat-item">
-                            <span class="stat-number">97+</span>
-                            <span class="stat-label">Hours Engagement</span>
+                            <span class="stat-number">72</span>
+                            <span class="stat-label">Eval Scenarios</span>
                         </div>
                     </div>
                     <div class="cta-buttons">
@@ -65,19 +65,19 @@
         <div class="container">
             <div class="section-header">
                 <h2>How It Works</h2>
-                <p class="section-subtitle">Feed the spec to an AI coding agent. It builds the entire system for your course.</p>
+                <p class="section-subtitle">What the live BADM 554 deployment does in Fall 2026</p>
             </div>
 
             <div class="journey-steps">
                 <div class="step-detail">
                     <div class="step-number">1</div>
                     <div class="step-content">
-                        <h3>Student Q&amp;A via WhatsApp</h3>
-                        <p>Students join their course on WhatsApp and ask questions anytime. AI answers using RAG over course materials&mdash;lecture notes, assignments, textbooks&mdash;with conversation context maintained across 2-hour sessions.</p>
+                        <h3>Tutoring in Chat</h3>
+                        <p>Learners on the course list message their section&rsquo;s bot at any hour. Every message first passes a gate: access, exam pause windows, rate and turn limits, and checks for prompt injection and off-topic requests. The tutor then answers from a course persona and the course materials it retrieves, such as the links file, the course AI-use policy and the current review page.</p>
                         <ul class="outputs-list">
-                            <li>Instant answers grounded in course materials</li>
-                            <li>Context-aware conversations with session memory</li>
-                            <li>Canvas LMS integration for real-time course data</li>
+                            <li>Answers grounded in each section&rsquo;s own course content</li>
+                            <li>Tap-to-answer buttons on multiple-choice and true/false questions</li>
+                            <li>No replies during exam pause windows</li>
                         </ul>
                     </div>
                 </div>
@@ -85,12 +85,12 @@
                 <div class="step-detail">
                     <div class="step-number">2</div>
                     <div class="step-content">
-                        <h3>Professor Dashboard</h3>
-                        <p>A web dashboard lets professors manage their courses, send broadcasts, and create drip campaigns. JWT authentication ensures only authorized faculty can access course controls.</p>
+                        <h3>Learner-Written Exam Questions</h3>
+                        <p>On the in-person bot, learners write their own multiple-choice and true/false questions for the next exam. An AI coach gives feedback in rounds and never accepts or rejects a question. Learners then practice and rate classmates&rsquo; questions, and course staff review reports and confirm answer keys.</p>
                         <ul class="outputs-list">
-                            <li>Course management and student enrollment</li>
-                            <li>Broadcast messaging to all enrolled students</li>
-                            <li>30 AI calls/hour rate limiting per professor</li>
+                            <li>Write, edit, practice and rate from a &ldquo;/&rdquo; command menu</li>
+                            <li>Ask the tutor for help mid-practice; the key stays hidden until you answer</li>
+                            <li>Learners appear only as keyed hashes; bank rows are deleted once grades post</li>
                         </ul>
                     </div>
                 </div>
@@ -98,12 +98,12 @@
                 <div class="step-detail">
                     <div class="step-number">3</div>
                     <div class="step-content">
-                        <h3>Drip Campaigns</h3>
-                        <p>Professors schedule multi-message drip campaigns to deliver content over time&mdash;test review materials, weekly study guides, or concept reinforcement.</p>
+                        <h3>Practice Prompts and an Hourly Learning Loop</h3>
+                        <p>The in-person bot sends spaced-retrieval practice prompts between 8 a.m. and 9 p.m., and never in the middle of a conversation. An hourly job reviews each finished tutor reply with code checks and a separate evaluation model, and labels any issue it finds so the course team can improve the tutor.</p>
                         <ul class="outputs-list">
-                            <li>Scheduled multi-message sequences</li>
-                            <li>Customizable per course and topic</li>
-                            <li>3 campaigns deployed so far, more being added</li>
+                            <li>Only issue labels and counts leave the server, never learner text</li>
+                            <li>A guard drops any note that repeats a learner&rsquo;s words or names</li>
+                            <li>Learners are told about the job in the bot&rsquo;s privacy replies</li>
                         </ul>
                     </div>
                 </div>
@@ -116,7 +116,7 @@
         <div class="container">
             <div class="section-header">
                 <h2>Technical Architecture</h2>
-                <p class="section-subtitle">The spec produces a production-ready system with these components</p>
+                <p class="section-subtitle">Components of the live Fall 2026 deployment</p>
             </div>
 
             <div class="tech-grid">
@@ -125,9 +125,9 @@
                     <h3>Backend</h3>
                     <ul class="tech-list">
                         <li>Node.js 20+ with ES Modules</li>
-                        <li>Express web framework</li>
-                        <li>PostgreSQL database</li>
-                        <li>PM2 process management</li>
+                        <li>Telegram Bot API via grammY</li>
+                        <li>SQLite store (sql.js)</li>
+                        <li>PM2 and systemd timers</li>
                     </ul>
                 </div>
 
@@ -135,32 +135,32 @@
                     <span class="tech-icon">&#129302;</span>
                     <h3>AI System</h3>
                     <ul class="tech-list">
-                        <li>Claude or OpenAI for student Q&amp;A</li>
-                        <li>RAG over course materials</li>
-                        <li>2-hour conversation session windows</li>
-                        <li>Customizable persona per course</li>
+                        <li>Azure-hosted OpenAI model</li>
+                        <li>Retrieval over course content repos</li>
+                        <li>One persona per course section</li>
+                        <li>Separate model deployment for evals</li>
                     </ul>
                 </div>
 
                 <div class="tech-card">
                     <span class="tech-icon">&#128241;</span>
-                    <h3>WhatsApp</h3>
+                    <h3>Channels &amp; Content</h3>
                     <ul class="tech-list">
-                        <li>WhatsApp Business API integration</li>
-                        <li>Canvas LMS integration</li>
-                        <li>Drip campaign scheduler</li>
-                        <li>Broadcast messaging</li>
+                        <li>Telegram (live since Fall 2026)</li>
+                        <li>WhatsApp (published spec, spring 2026)</li>
+                        <li>Content auto-deploys every 15 minutes</li>
+                        <li>Health check with automatic rollback</li>
                     </ul>
                 </div>
 
                 <div class="tech-card">
                     <span class="tech-icon">&#128274;</span>
-                    <h3>Security</h3>
+                    <h3>Privacy</h3>
                     <ul class="tech-list">
-                        <li>JWT authentication (7-day expiry)</li>
-                        <li>bcrypt password hashing (12 rounds)</li>
-                        <li>VPN-ready dashboard access</li>
-                        <li>Rate limiting (30 AI calls/hour)</li>
+                        <li>Chat text erased after 24 hours by default</li>
+                        <li>Opt-in retention and /forget (in-person)</li>
+                        <li>Telemetry with no message text</li>
+                        <li>Code deploys need instructor approval</li>
                     </ul>
                 </div>
             </div>
@@ -171,27 +171,26 @@
     <section class="content-section">
         <div class="container">
             <div class="section-header">
-                <h2>BADM 554 Experiment</h2>
-                <p class="section-subtitle">IlliniClaw is being actively tested with a live deployment for BADM 554 at Gies</p>
+                <h2>The BADM 554 Deployment</h2>
+                <p class="section-subtitle">How the live course bots are run and governed (updated November 2026)</p>
             </div>
 
             <div class="content-grid">
                 <div class="content-card">
-                    <h3>Ongoing Deployment</h3>
-                    <p>The BADM 554 bot is actively serving 36 students in Enterprise Database Management, with 97+ hours of engagement across 109+ sessions so far and growing as the semester continues.</p>
+                    <h3>Two Bots, One Codebase</h3>
+                    <p>The online and in-person sections share one codebase. Each section has its own content repository, persona and settings, so each tutor answers from its own course materials. The in-person bot adds the question bank, the practice prompts and the hourly learning job. The spring WhatsApp bot was retired in September 2026.</p>
                 </div>
                 <div class="content-card">
-                    <h3>Drip Campaigns</h3>
-                    <p>Three drip campaigns deployed so far: Test 1 review (12 messages), Week 7 content (6 messages), and Week 8 content (10 messages). More campaigns are being added as the course progresses.</p>
+                    <h3>Evaluation and Governance</h3>
+                    <p>Persona changes are tested on synthetic scenarios with a held-out test split and a ship bar that accounts for run-to-run variance. No learner conversation goes into an eval file. Other checks keep the architecture page true to the live code and find exam item text in the bots&rsquo; content before an exam.</p>
                 </div>
                 <div class="content-card">
                     <h3>Open Spec, Private Code</h3>
-                    <p>The BADM 554 bot is a private implementation. The IlliniClaw spec is the open-source blueprint that lets anyone replicate the system for their own course.</p>
+                    <p>The BADM 554 bots are a private implementation. The IlliniClaw spec, published in March 2026 for a WhatsApp build, is the open blueprint that lets anyone build a similar assistant for their own course.</p>
                 </div>
             </div>
         </div>
     </section>
-
     <!-- Footer -->
     <footer>
         <div class="container">
@@ -219,6 +218,11 @@
                     <a href="gieschat.html">GiesChat</a>
                     <a href="project-claw.html">ProjectClaw</a>
                     <a href="agent-docs.html">AgentDocs</a>
+                    <a href="figures-as-interfaces.html">Figures as Interfaces</a>
+                    <a href="harvest-classifier.html">Harvest Classifier</a>
+                    <a href="skills-sh.html">Skills.sh Tracker</a>
+                    <a href="gies-ai-skills.html">Gies AI Skills</a>
+                    <a href="anidoodle-studio.html">Anidoodle Studio</a>
                 </div>
                 <div class="footer-section">
                     <h3>Connect</h3>
@@ -227,7 +231,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 AgentLab &mdash; Gies College of Business, University of Illinois</p>
+                <p>&copy; 2025-2026 AgentLab &middot; Gies College of Business, University of Illinois</p>
             </div>
         </div>
     </footer>

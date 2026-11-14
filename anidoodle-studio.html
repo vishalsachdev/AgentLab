@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anidoodle Studio - Course Explainer Videos Drawn in Code | AgentLab</title>
+    <meta name="description" content="Anidoodle Studio is AgentLab's pipeline for course explainer videos drawn in code, one folder per video. It is built on the open-source anidoodle project by alexgreensh (Apache-2.0).">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">Agent<span>Lab</span></a>
+            <ul class="nav-links">
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="news.html">News</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Home</a> / <a href="projects.html">Projects</a> / Anidoodle Studio
+        </div>
+    </div>
+
+    <!-- Project Hero -->
+    <section class="project-hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Anidoodle Studio</h1>
+                    <p>Anidoodle Studio makes course explainer videos that are drawn in code, one folder per video. Each folder holds the drawing source, the narration, the captions and a decision log that records what was built, why, and where it was published. The drawing engine is <a href="https://github.com/alexgreensh/anidoodle" style="color: inherit; text-decoration: underline;">anidoodle</a>, an open-source project by alexgreensh (Apache-2.0). AgentLab did not build anidoodle. Our work is the course-video pipeline and the videos built on top of it.</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">Videos Built</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">Uploaded to MediaSpace</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">2</span>
+                            <span class="stat-label">Drawing Engines</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.85rem; opacity: 0.8;">Counts as of 2026-11-14, from the committed video folders in the project repository.</p>
+                    <div class="cta-buttons">
+                        <a href="https://github.com/alexgreensh/anidoodle" class="btn btn-primary" target="_blank" rel="noopener">anidoodle on GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How a Video Gets Made -->
+    <section class="journey-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>How a Video Gets Made</h2>
+                <p class="section-subtitle">From a lesson to a captioned video that learners can watch in the course</p>
+            </div>
+
+            <div class="journey-steps">
+                <div class="step-detail">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Plan the Story</h3>
+                        <p>Each video starts from one lesson. The story, the scene grid and a look still follow the anidoodle film method, and the decisions go into the folder's decision log.</p>
+                        <ul class="outputs-list">
+                            <li>One folder per video, with its own source and log</li>
+                            <li>Script lines tested for how they sound, not only how they read</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-detail">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Draw in Code</h3>
+                        <p>Every mark on screen is drawn by code. The render is deterministic, so the finished video can be rebuilt from source instead of being stored as a large file.</p>
+                        <ul class="outputs-list">
+                            <li>anidoodle for most videos</li>
+                            <li>ClaudeAnimationBase (p5.brush and the Clawd character) for two videos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-detail">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Narrate and Caption</h3>
+                        <p>Narration is an AI-generated voice from Gemini text-to-speech. The audio is checked against the script by transcription, and the timing table drives the captions.</p>
+                        <ul class="outputs-list">
+                            <li>Narration audio kept in the repo, because text-to-speech output is not reproducible</li>
+                            <li>English captions as a VTT file and a soft track</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="step-detail">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Review and Publish</h3>
+                        <p>A person watches and listens before anything goes to learners. The approved course videos went to Illinois MediaSpace with captions and were embedded in the course.</p>
+                        <ul class="outputs-list">
+                            <li>Two videos embedded in a BADM 372 course week</li>
+                            <li>Horizontal cuts for courses, vertical cuts for social posts</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Architecture -->
+    <section class="tech-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Technical Architecture</h2>
+                <p class="section-subtitle">Open-source drawing engines, an AI voice, and a repeatable publishing path</p>
+            </div>
+
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <span class="tech-icon">&#9999;&#65039;</span>
+                    <h3>Drawing</h3>
+                    <ul class="tech-list">
+                        <li>anidoodle (Apache-2.0) by alexgreensh</li>
+                        <li>ClaudeAnimationBase (MIT) by JohnHeibel</li>
+                        <li>p5.js and p5.brush</li>
+                        <li>Deterministic, rebuildable renders</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <span class="tech-icon">&#127908;</span>
+                    <h3>Narration</h3>
+                    <ul class="tech-list">
+                        <li>Gemini text-to-speech</li>
+                        <li>Voices: Sulafat and Charon</li>
+                        <li>Transcription check against the script</li>
+                        <li>AI voice disclosed in credits</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <span class="tech-icon">&#127916;</span>
+                    <h3>Composition</h3>
+                    <ul class="tech-list">
+                        <li>HyperFrames for the textbook-to-video demo</li>
+                        <li>ffmpeg for encoding and caption tracks</li>
+                        <li>16:9 and 9:16 cuts</li>
+                        <li>Contact sheets for frame review</li>
+                    </ul>
+                </div>
+
+                <div class="tech-card">
+                    <span class="tech-icon">&#128228;</span>
+                    <h3>Publishing</h3>
+                    <ul class="tech-list">
+                        <li>Illinois MediaSpace (Kaltura)</li>
+                        <li>VTT caption files for upload</li>
+                        <li>Embedded in course pages</li>
+                        <li>Decision log per video</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Credits -->
+    <section class="content-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Credits</h2>
+                <p class="section-subtitle">These videos stand on open-source work by others</p>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>anidoodle</h3>
+                    <p>anidoodle by alexgreensh is the drawing engine for most of these videos and the film method (story, grid, look still, music recipe) behind all of them. It is open source under the Apache License 2.0: <a href="https://github.com/alexgreensh/anidoodle" target="_blank" rel="noopener">github.com/alexgreensh/anidoodle</a>. Where the engine is vendored, its license is kept beside it.</p>
+                </div>
+                <div class="content-card">
+                    <h3>ClaudeAnimationBase</h3>
+                    <p>ClaudeAnimationBase by JohnHeibel provides the p5.brush kit and the Clawd character used in two videos. It is open source under the MIT License: <a href="https://github.com/JohnHeibel/ClaudeAnimationBase" target="_blank" rel="noopener">github.com/JohnHeibel/ClaudeAnimationBase</a>. Its license is kept in each folder that vendors it.</p>
+                </div>
+                <div class="content-card">
+                    <h3>What AgentLab Built</h3>
+                    <p>The course-video pipeline: lesson scripts, scene code, narration and caption timing, review checks, and the path to MediaSpace and the course. The voice is Gemini text-to-speech, and the textbook-to-video demo is composed with HyperFrames.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Navigation</h3>
+                    <a href="projects.html">Projects</a>
+                    <a href="team.html">Team</a>
+                    <a href="news.html">News</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Projects</h3>
+                    <a href="venturebot.html">VentureBots</a>
+                    <a href="uniquick.html">UniQuick</a>
+                    <a href="pathshaper.html">PathShaper</a>
+                    <a href="canvas-mcp.html">Canvas MCP</a>
+                    <a href="illiniclaw.html">IlliniClaw</a>
+                    <a href="programos.html">ProgramOS</a>
+                    <a href="giesclaw.html">GiesClaw</a>
+                    <a href="inquiring-agents.html">Inquiring Agents</a>
+                    <a href="cognitive-swarm.html">The Cognitive Swarm</a>
+                    <a href="mindforum.html">MindForum</a>
+                    <a href="hackclaw.html">HackClaw</a>
+                    <a href="text-2-sql.html">Text-2-SQL Agent</a>
+                    <a href="gieschat.html">GiesChat</a>
+                    <a href="project-claw.html">ProjectClaw</a>
+                    <a href="agent-docs.html">AgentDocs</a>
+                    <a href="figures-as-interfaces.html">Figures as Interfaces</a>
+                    <a href="harvest-classifier.html">Harvest Classifier</a>
+                    <a href="skills-sh.html">Skills.sh Tracker</a>
+                    <a href="gies-ai-skills.html">Gies AI Skills</a>
+                    <a href="anidoodle-studio.html">Anidoodle Studio</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <a href="https://github.com/vishalsachdev/AgentLab/issues/new/choose" target="_blank" rel="noopener">Submit an Issue</a>
+                    <a href="https://github.com/gies-ai-experiments" target="_blank">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025-2026 AgentLab &middot; Gies College of Business, University of Illinois</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f6e8d77284b0466eb2ca753f03d64ec0"}'></script>
+</body>
+</html>

@@ -20,7 +20,7 @@ Why deploys looked "broken" Apr 28–Jun 1: the custom domain used to be attache
 
 ## Hosting
 
-Cloudflare Pages via wrangler (not GitHub Pages — Actions is disabled on this account). Custom domain requires null worker route on `illinihunt.org` zone. See `~/.claude/projects/-Users-vishal-code-AgentLab/memory/cloudflare-illinihunt.md` for full setup.
+Cloudflare Pages via wrangler (not GitHub Pages — Actions is disabled on this account). Custom domain requires null worker route on `illinihunt.org` zone. See `~/.claude/references/cloudflare-illinihunt.md` for full setup.
 
 ## Structure
 

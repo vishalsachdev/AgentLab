@@ -52,9 +52,9 @@ Navy (`--navy: #13294B`) + orange (`--orange: #ff6900`). Hero sections use navy 
 
 ## Session Log
 
-### 2026-08-10
-- Completed: Synced **ProgramOS** public site copy with the current `vishalsachdev/programos` spec (commit `1918c08`). Updated `programos.html`: live channels are email/Telegram/web chat (Teams/Copilot retired 2026-06); program-repo diagram now shows `program/CONCEPT.md`, `EMAIL_ALLOWLIST.md`, `courses/`, `policies/`, `skills/`, and `discussions/DECISIONS/ACTION_ITEMS/OPEN_QUESTIONS`; hero stat changed from "0 LoC" to "1K–1.5K LoC on NanoClaw"; removed unsupported "behaviour sensor" and "program director escalation" language and aligned delivery-gate caption with SPEC §3; added `skills/` and optional read-only extra mounts (Box/SharePoint) to the architecture caption; fixed Tier 2/3 descriptions; added `skills/` to the "A Spec, Not a Fork" step. Updated `news-posts/2026-04-programos-launch.html` and `news.html` excerpt to reflect the current spec and added an "Updated June 2026" note. Fixed footer project-list sync in `index.html`, `projects.html`, and `programos.html`; verified all 33 HTML pages match the canonical 15-project footer list with a Python audit script. Verified pages render on a local `python3 -m http.server`.
-- Next: None pending.
+### 2026-11-14
+- Completed: ProgramOS page + 2 cards reframed for any project / knowledge system (`cb8650f`; repo/code work belongs to the programos session, w7K). Added 5 projects with pages, cards and one news post: Figures as Interfaces, Harvest Classifier, Skills.sh Tracker, Gies AI Skills (private repo, no GitHub link), Anidoodle Studio (credits anidoodle, Apache-2.0). Hero now "built by students and faculty". IlliniClaw updated to the Fall 2026 Telegram deployment, all usage stats dropped. UX P1 fixes: navy mobile menu button, stats wrap at 375px, text-safe orange `--orange-text` #c2410c. Footer synced on all 39 pages (`015b27b`). Deleted the `cloudflare/workers-autoconfig` branch and the duplicate cloudflare memory.
+- Next: UX P2 items (focus styles, skip link, `<main>`, vague link text, dead "Partnerships" news filter, "Spring 2026" team section, meta descriptions); VentureBots "25 students" figure; a public example video for Anidoodle Studio (all MediaSpace entries need sign-in); control's reply on more candidate projects. Note: the whole folder deploys, so `CLAUDE.md` and `docs/` are served publicly (repo is public on GitHub too; low risk, but keep secrets out).
 
 *Older entries archived to `docs/session-archive.md`.*
 

@@ -33,7 +33,7 @@
             <div class="hero-content">
                 <div class="hero-text">
                     <h1>ProgramOS</h1>
-                    <p>Programs and projects lose half their decisions in email threads and meeting notes&mdash;and a new team member can&rsquo;t get up to speed without digging through old inboxes. ProgramOS is a recipe for an AI coordinator and knowledge system: it answers questions on whatever channel people prefer (email, Telegram, web chat) and quietly writes every decision down in a shared, human-readable knowledge folder. It was built at Gies to run the online <a href="https://giesonline.illinois.edu/explore-programs/msbai">MSBAi program</a>, where it goes by the persona name K-ai, but nothing in the pattern is tied to academics. The same folder and the same bot fit a research project, a center, an initiative, or any team with people who need answers.</p>
+                    <p>Programs and projects lose half their decisions in email threads and meeting notes, and a new team member can&rsquo;t get up to speed without digging through old inboxes. ProgramOS is a recipe for an AI coordinator and knowledge system: it answers questions on whatever channel people prefer (email, Telegram, web chat) and quietly writes every decision down in a shared, human-readable knowledge folder. It was built at Gies to run the online <a href="https://giesonline.illinois.edu/explore-programs/msbai">MSBAi program</a>, where it goes by the persona name K-ai, but nothing in the pattern is tied to academics. The same folder and the same bot fit a research project, a center, an initiative, or any team with people who need answers.</p>
                     <div class="hero-stats">
                         <div class="stat-item">
                             <span class="stat-number">1</span>
@@ -70,7 +70,7 @@
                     <div class="step-number">1</div>
                     <div class="step-content">
                         <h3>Answers questions, with citations</h3>
-                        <p>Team members, partners, and stakeholders message the bot the way they already prefer&mdash;email, Telegram, or a web chat box. The agent reads the project&rsquo;s shared folder of policies, plans, decisions, and FAQs, and answers with a citation back to the source so people can verify.</p>
+                        <p>Team members, partners, and stakeholders message the bot the way they already prefer: email, Telegram, or a web chat box. The agent reads the project&rsquo;s shared folder of policies, plans, decisions, and FAQs, and answers with a citation back to the source so people can verify.</p>
                     </div>
                 </div>
 
@@ -86,7 +86,7 @@
                     <div class="step-number">3</div>
                     <div class="step-content">
                         <h3>Keeps a clean audit trail</h3>
-                        <p>Every message in, every reply out, and every change to the shared folder is logged in a way an auditor, an accreditor, or a successor coordinator can read end-to-end. The folder is plain markdown in version control&mdash;no proprietary database, nothing locked behind a vendor.</p>
+                        <p>Every message in, every reply out, and every change to the shared folder is logged in a way an auditor, an accreditor, or a successor coordinator can read end-to-end. Alerts sent to the operator are logged as well, on Telegram, email or Teams, and a large push to the folder is audited commit by commit even when the git host reports only part of it. The folder is plain markdown in version control: no proprietary database, nothing locked behind a vendor.</p>
                     </div>
                 </div>
             </div>
@@ -104,7 +104,7 @@
             <div class="content-grid">
                 <div class="content-card">
                     <h3>Project memory survives turnover</h3>
-                    <p>Coordinators rotate. Staff and faculty leave. Without a single source of truth, every transition costs months of rediscovery. ProgramOS treats the shared folder as the team&rsquo;s knowledge base&mdash;and the bot as the friendly front door to it.</p>
+                    <p>Coordinators rotate. Staff and faculty leave. Without a single source of truth, every transition costs months of rediscovery. ProgramOS treats the shared folder as the team&rsquo;s knowledge base, and the bot as the friendly front door to it.</p>
                 </div>
                 <div class="content-card">
                     <h3>Stakeholders meet you where they are</h3>
@@ -123,7 +123,7 @@
         <div class="container">
             <div class="section-header">
                 <h2>How K-ai Is Wired</h2>
-                <p class="section-subtitle">The Gies MSBAi deployment: three channels, one container, one program repo &mdash; gated on the way in and on the way out</p>
+                <p class="section-subtitle">The Gies MSBAi deployment: three channels, one container, one program repo, gated on the way in and on the way out</p>
             </div>
 
             <div style="background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-sm);">
@@ -208,7 +208,7 @@
             </div>
 
             <p style="text-align: center; color: var(--text-muted); margin-top: 1.5rem; font-size: 0.95rem; max-width: 720px; margin-left: auto; margin-right: auto;">
-                One Node process routes three channels (email, Telegram, web chat) into a single container-isolated agent. The agent runs in read-only or workspace-write mode per message, operates against a plain-markdown program repository the institution owns, and writes everything &mdash; messages, replies, gate verdicts, and commits &mdash; into an append-only audit log. Traffic is gated in both directions: a sender allowlist on the way in, and a uniform delivery gate on the way out that validates every reply before it reaches a stakeholder, refusing known agent-scaffolding signatures and surfacing refusals to the operator (a hardening lesson from production; see SPEC &sect;3). Teams and Copilot Studio handlers were built early on and retired in June 2026 as the deployment consolidated on the channels stakeholders actually used. The program repo also carries a <code>skills/</code> directory the agent reads and proposes additions to via pull request, and optional read-only extra mounts let it cite content that lives in Box, SharePoint, or other team stores while keeping the program repo as the system of record.
+                One Node process routes three channels (email, Telegram, web chat) into a single container-isolated agent. The agent runs in read-only or workspace-write mode per message, operates against a plain-markdown program repository the institution owns, and writes everything (messages, replies, gate verdicts, and commits) into an append-only audit log. The agent&rsquo;s own runner code is mounted read-only, so one turn cannot change the tool limits that apply to the next. Traffic is gated in both directions: a sender allowlist on the way in, and a uniform delivery gate on the way out that validates every reply before it reaches a stakeholder, refusing known agent-scaffolding signatures and surfacing refusals to the operator (a hardening lesson from production; see SPEC &sect;3). Teams and Copilot Studio handlers were built early on and retired in June 2026 as the deployment consolidated on the channels stakeholders actually used. The program repo also carries a <code>skills/</code> directory the agent reads and proposes additions to via pull request, and optional read-only extra mounts let it cite content that lives in Box, SharePoint, or other team stores while keeping the program repo as the system of record.
             </p>
         </div>
     </section>
@@ -218,7 +218,7 @@
         <div class="container">
             <div class="section-header">
                 <h2>Start Small, Grow Up</h2>
-                <p class="section-subtitle">Same recipe, same shared folder&mdash;only the plumbing changes as you scale</p>
+                <p class="section-subtitle">Same recipe, same shared folder. Only the plumbing changes as you scale</p>
             </div>
 
             <div class="tech-grid">
@@ -249,36 +249,36 @@
         </div>
     </section>
 
-    <!-- Why a spec -->
+    <!-- How to adopt it -->
     <section class="journey-section">
         <div class="container">
             <div class="section-header">
-                <h2>A Spec, Not a Fork</h2>
-                <p class="section-subtitle">We share the recipe. Your AI assistant cooks it for your program or project.</p>
+                <h2>Clone It, Then Make It Yours</h2>
+                <p class="section-subtitle">The code is a close copy of what runs K-ai, with the program&rsquo;s own content removed. Your coding agent adapts it to your team.</p>
             </div>
 
             <div class="journey-steps">
                 <div class="step-detail">
                     <div class="step-number">1</div>
                     <div class="step-content">
-                        <h3>Bootstrap your project folder</h3>
-                        <p>One command scaffolds a fresh folder with the right structure&mdash;policies, decisions, action items, audit log. A &ldquo;brainstorm&rdquo; prompt sits inside it, ready to interview you about your program or project.</p>
+                        <h3>Clone the repo and open it with a coding agent</h3>
+                        <p>Open the repo in Claude Code, Codex, Cursor or another coding agent and say: &ldquo;Read <code>AGENTS.md</code> and help me adapt this for my project.&rdquo; A plain-language page, <code>docs/start-here.md</code>, explains what you need before you begin.</p>
                     </div>
                 </div>
 
                 <div class="step-detail">
                     <div class="step-number">2</div>
                     <div class="step-content">
-                        <h3>Hand the spec to a coding agent</h3>
-                        <p>Open Claude Code (or Cursor, or Codex). Point it at the spec and your fresh project folder. It asks clarifying questions about your stakeholders and channels, then builds the bot to match.</p>
+                        <h3>Answer its questions</h3>
+                        <p>The coding agent asks whether you are at the University of Illinois or somewhere else, and which way you want to start: try it on a laptop, run a small pilot, or set it up on services your institution has approved. It then asks six policy questions, one at a time, before it changes anything: which AI service is allowed, who approves, which address the agent uses, where data lives, what senders are told, and which channels you want. It creates your knowledge-base repo from a template and fills in the settings.</p>
                     </div>
                 </div>
 
                 <div class="step-detail">
                     <div class="step-number">3</div>
                     <div class="step-content">
-                        <h3>Iterate in plain English</h3>
-                        <p>Most project-specific behavior lives in plain-text instruction files (one per channel), in the structure of your project folder, and in a <code>skills/</code> directory the agent reads and proposes additions to via pull request. All stay readable, editable, and reviewable. No deep code dive required.</p>
+                        <h3>Review a test exchange, then iterate in plain English</h3>
+                        <p>You decide when to deploy. After that, most project-specific behavior lives in plain-text instruction files (one per channel), in the structure of your project folder, and in a <code>skills/</code> directory the agent reads and proposes additions to via pull request. All stay readable, editable, and reviewable. No deep code dive required.</p>
                     </div>
                 </div>
             </div>

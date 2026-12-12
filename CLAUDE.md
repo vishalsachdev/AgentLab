@@ -5,8 +5,14 @@ Static website for AgentLab — multi-agent AI for education at Gies College of 
 ## Deploy
 
 ```bash
-npx wrangler pages deploy . --project-name agentlab --commit-dirty=true
+scripts/deploy.sh            # commit first; deploys the committed files, purges the CDN, audits
+scripts/deploy.sh --dry-run  # export and list only
+scripts/deploy.sh --check    # audit the live site only
 ```
+
+**Never run `wrangler pages deploy .`** (changed 2026-12-12). It uploads the whole folder, including files git ignores. On 2026-12-12 the live site was serving `.claude/settings.local.json`, `.devin/config.local.json`, `AGENTS.md` and three ignored docs; a scan found no tokens in them. `scripts/deploy.sh` exports `HEAD` with `git archive` and deploys only that, so uncommitted and ignored files never ship. Its audit fails if a private path is served. The site answers 200 with its HTML page for any missing path, so the audit judges by content type, with `css/main.css` as the positive control. Tracked files are still public (`CLAUDE.md`, `README.md`, `docs/session-archive.md`, `templates/`, `scripts/`), as they are on GitHub.
+
+**Token for the purge: `CLOUDFLARE_API_TOKEN`, not `CF_API_TOKEN`.** On 2026-12-12 the purge returned 401 with `CF_API_TOKEN` and succeeded with `CLOUDFLARE_API_TOKEN`; both are in `~/.env`. The script uses `CLOUDFLARE_API_TOKEN` for wrangler and the purge. The paragraph below is the 2026-06-02 record and its purge command no longer works as written.
 
 `CF_API_TOKEN` in `~/.env` was rolled 2026-06-02 with the right scopes (Account→Pages:Edit + Account Settings:Read, User→User Details:Read, Zone→DNS:Edit + Cache Purge), so wrangler now uses it directly — no more `env -u CF_API_TOKEN` workaround. (Wrangler still prints a deprecation warning preferring `CLOUDFLARE_API_TOKEN`; harmless. Rename the var in `~/.env` if you want it gone.) To purge the CDN after a deploy: `curl -X POST "https://api.cloudflare.com/client/v4/zones/3d671dada34cb589cc78de7e9153408a/purge_cache" -H "Authorization: Bearer $CF_API_TOKEN" -H "Content-Type: application/json" -d '{"purge_everything":true}'`.
 
@@ -44,7 +50,7 @@ When a project is **added** (or changes significantly enough to announce — a l
 4. **News listing** — add a `news-card` to the top of the grid in `news.html` (newest first).
 5. **Homepage "Latest from AgentLab"** — feature the new post; keep it to 3 cards (drop the oldest).
 6. **Footer "Projects" list** — add the project to the footer on **every** page (the list must stay in sync across all `*.html`, including `news-posts/*`).
-7. **Deploy** — `npx wrangler pages deploy` + purge CDN cache (see Deploy section), then commit + push.
+7. **Deploy** — commit, run `scripts/deploy.sh` (see Deploy section; it deploys committed files only, purges the CDN and audits), then push.
 
 ## Design System
 
@@ -54,7 +60,7 @@ Navy (`--navy: #13294B`) + orange (`--orange: #ff6900`). Hero sections use navy 
 
 ### 2026-11-14
 - Completed: ProgramOS page + 2 cards reframed for any project / knowledge system (`cb8650f`; repo/code work belongs to the programos session, w7K). Added 5 projects with pages, cards and one news post: Figures as Interfaces, Harvest Classifier, Skills.sh Tracker, Gies AI Skills (private repo, no GitHub link), Anidoodle Studio (credits anidoodle, Apache-2.0). Hero now "built by students and faculty". IlliniClaw updated to the Fall 2026 Telegram deployment, all usage stats dropped. UX P1 fixes: navy mobile menu button, stats wrap at 375px, text-safe orange `--orange-text` #c2410c. Footer synced on all 39 pages (`015b27b`). Deleted the `cloudflare/workers-autoconfig` branch and the duplicate cloudflare memory.
-- Next: UX P2 items (focus styles, skip link, `<main>`, vague link text, dead "Partnerships" news filter, "Spring 2026" team section, meta descriptions); VentureBots "25 students" figure; a public example video for Anidoodle Studio (all MediaSpace entries need sign-in); control's reply on more candidate projects. Note: the whole folder deploys, so `CLAUDE.md` and `docs/` are served publicly (repo is public on GitHub too; low risk, but keep secrets out).
+- Next: UX P2 items (focus styles, skip link, `<main>`, vague link text, dead "Partnerships" news filter, "Spring 2026" team section, meta descriptions); VentureBots "25 students" figure; a public example video for Anidoodle Studio (all MediaSpace entries need sign-in); control's reply on more candidate projects. Note (corrected 2026-12-12): the old command deployed the whole folder, ignored files included; `scripts/deploy.sh` now deploys tracked files only. Tracked `CLAUDE.md` and `docs/session-archive.md` are still served publicly (the repo is public on GitHub too), so keep secrets out.
 
 *Older entries archived to `docs/session-archive.md`.*
 
